@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "AI Event Planner"
+version = "1.0.0"
+id = "artifacts/event-planner"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19759
+
+[services.development]
+run = "pnpm --filter @workspace/event-planner run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/event-planner", "run", "build" ]
+publicDir = "artifacts/event-planner/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19759"
+BASE_PATH = "/"
