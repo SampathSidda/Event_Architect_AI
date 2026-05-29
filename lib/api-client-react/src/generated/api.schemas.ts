@@ -15,6 +15,8 @@ export interface ErrorResponse {
 
 export interface Event {
   id: number;
+  /** @nullable */
+  userId?: string | null;
   title: string;
   type: string;
   /** @nullable */
@@ -24,24 +26,35 @@ export interface Event {
   /** @nullable */
   guestCount?: number | null;
   /** @nullable */
+  minBudget?: number | null;
+  /** @nullable */
+  maxBudget?: number | null;
+  /** @nullable */
   totalBudget?: number | null;
   status: string;
   /** @nullable */
   description?: string | null;
   /** @nullable */
   theme?: string | null;
+  /** @nullable */
+  requiredServices?: string | null;
   createdAt: string;
 }
 
 export interface EventInput {
+  userId?: string;
   title: string;
   type: string;
   date?: string;
   location?: string;
   guestCount?: number;
+  minBudget?: number;
+  maxBudget?: number;
   totalBudget?: number;
+  status?: string;
   description?: string;
   theme?: string;
+  requiredServices?: string;
 }
 
 export interface EventUpdate {
@@ -50,10 +63,13 @@ export interface EventUpdate {
   date?: string;
   location?: string;
   guestCount?: number;
+  minBudget?: number;
+  maxBudget?: number;
   totalBudget?: number;
   status?: string;
   description?: string;
   theme?: string;
+  requiredServices?: string;
 }
 
 export interface EventStats {
@@ -67,6 +83,8 @@ export interface EventStats {
 
 export interface Vendor {
   id: number;
+  /** @nullable */
+  userId?: string | null;
   name: string;
   category: string;
   /** @nullable */
@@ -85,6 +103,7 @@ export interface Vendor {
 }
 
 export interface VendorInput {
+  userId?: string;
   name: string;
   category: string;
   description?: string;
@@ -116,6 +135,8 @@ export interface Bid {
   eventId: number;
   vendorId: number;
   /** @nullable */
+  organizerId?: string | null;
+  /** @nullable */
   vendorName?: string | null;
   /** @nullable */
   vendorCategory?: string | null;
@@ -127,6 +148,7 @@ export interface Bid {
 }
 
 export interface BidInput {
+  organizerId?: string;
   vendorId: number;
   amount: number;
   message?: string;

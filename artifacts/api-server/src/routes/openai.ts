@@ -221,4 +221,30 @@ router.post("/openai/conversations/:id/messages", async (req, res) => {
   }
 });
 
+// Generate image
+router.post("/openai/generate-image", async (req, res) => {
+  const { prompt, size } = req.body;
+  if (!prompt || typeof prompt !== "string") {
+    res.status(400).json({ error: "Prompt is required" });
+    return;
+  }
+  try {
+    const response = await openai.images.generate({
+      model: "gpt-image-1",
+      prompt,
+      size: size || "1024x1024",
+      n: 1,
+    });
+    const b64 = response.data?.[0]?.b64_json;
+    if (!b64) {
+      res.status(500).json({ error: "No image generated" });
+      return;
+    }
+    res.json({ b64_json: b64 });
+  } catch (err) {
+    req.log.error({ err }, "Failed to generate image");
+    res.status(500).json({ error: "Failed to generate image" });
+  }
+});
+
 export default router;

@@ -8,6 +8,7 @@ export const bidsTable = pgTable("bids", {
   id: serial("id").primaryKey(),
   eventId: integer("event_id").notNull().references(() => eventsTable.id, { onDelete: "cascade" }),
   vendorId: integer("vendor_id").notNull().references(() => vendorsTable.id, { onDelete: "cascade" }),
+  organizerId: text("organizer_id"),
   amount: numeric("amount", { precision: 12, scale: 2 }).notNull(),
   message: text("message"),
   status: text("status").notNull().default("pending"),

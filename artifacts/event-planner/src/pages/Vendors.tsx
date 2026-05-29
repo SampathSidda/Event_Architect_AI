@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AppLayout } from "@/components/layout/AppLayout";
 import { useListVendorsByCategory, useCreateVendor, getListVendorsByCategoryQueryKey } from "@workspace/api-client-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -80,6 +81,7 @@ export default function Vendors() {
   );
 
   return (
+    <AppLayout>
     <div className="p-8 max-w-7xl mx-auto w-full space-y-8 animate-in fade-in duration-500">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
         <div>
@@ -331,5 +333,6 @@ export default function Vendors() {
         </TabsContent>
       </Tabs>
     </div>
+    </AppLayout>
   );
 }

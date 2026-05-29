@@ -2,6 +2,7 @@ import { Router } from "express";
 import { db } from "@workspace/db";
 import { eventsTable } from "@workspace/db";
 import { eq, count, sum, sql } from "drizzle-orm";
+import { getAuth } from "@clerk/express";
 import {
   CreateEventBody,
   UpdateEventBody,
@@ -28,8 +29,10 @@ router.post("/events", async (req, res) => {
     res.status(400).json({ error: parsed.error.message });
     return;
   }
+  const auth = getAuth(req);
+  const userId = auth?.userId;
   try {
-    const [event] = await db.insert(eventsTable).values(parsed.data).returning();
+    const [event] = await db.insert(eventsTable).values({ ...parsed.data, userId }).returning();
     res.status(201).json(event);
   } catch (err) {
     req.log.error({ err }, "Failed to create event");

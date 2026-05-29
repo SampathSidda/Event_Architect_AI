@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { useParams, Link, useLocation } from "wouter";
+import { AppLayout } from "@/components/layout/AppLayout";
 import { 
   useGetEvent, 
   useUpdateEvent, 
   useDeleteEvent, 
   useListBids, 
-  getGetEventQueryKey 
+  getGetEventQueryKey,
+  getListBidsQueryKey
 } from "@workspace/api-client-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -47,7 +49,7 @@ export default function EventDetail() {
   });
 
   const { data: bids, isLoading: isLoadingBids } = useListBids(eventId, {
-    query: { enabled: !!eventId }
+    query: { enabled: !!eventId, queryKey: getListBidsQueryKey(eventId) }
   });
 
   const updateEvent = useUpdateEvent();
@@ -127,6 +129,7 @@ export default function EventDetail() {
   };
 
   return (
+    <AppLayout>
     <div className="p-8 max-w-5xl mx-auto w-full space-y-8 animate-in fade-in duration-500">
       <Link href="/events" className="inline-flex items-center text-sm font-medium text-muted-foreground hover:text-foreground mb-4">
         <ChevronLeft className="h-4 w-4 mr-1" /> Back to Events
@@ -506,5 +509,6 @@ export default function EventDetail() {
         </div>
       </div>
     </div>
+    </AppLayout>
   );
 }

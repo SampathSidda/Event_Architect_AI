@@ -1,0 +1,30 @@
+create this working application :- "an all-in-one event management marketplace with AI + reverse bidding system is a fresh combination (most apps are either just planners or just vendor directories). Let me quickly rephrase your vision cleanly so we’re on the same page:
+
+Your App Concept (Clean Version)
+Platform name idea (optional): EventBid AI, OrganiseHub, BidVibe Events, or EventMatch AI
+Core flow:Client creates an event post (wedding, birthday, corporate, festival, etc.) + fills all required details (date, venue type, guest count, budget range, theme, services needed, etc.).
+All registered organizers/vendors can see the post (live feed or notifications).
+Organizers submit their budget proposal (quote) with breakup, timeline, and optional portfolio.
+Client compares bids and selects the winner → contract & payment starts.
+AI Superpowers you mentioned:Smart event suggestions & full planning (itinerary, vendor checklist, timeline).
+AI invitation design generator (text + image).
+Auto-fills missing details and suggests realistic budget ranges.
+This is basically “Uber + Upwork + Canva + ChatGPT” for events — very powerful.
+
+Quick Honest Feedback + Improvements (so you don’t face problems later)
+Bidding Rules (very important in India)Make bids visible only after client posts (or keep first 3 bids hidden for fairness).
+Add “Sealed Bid” option (client sees bids only after deadline).
+Auto-reject bids below minimum budget or above maximum set by client.
+Must-have Features (to make it actually useful)Client side: One-page smart form (AI asks questions in chat style).
+Organizer side: Dashboard showing “New Events Near Me” + “My Bids”.
+AI Invitation Designer (text prompt → beautiful card in 10 seconds).
+Contract template + e-signature (using DocuSign or Indian Aadhaar eSign).
+Payment gateway integration (Razorpay + escrow so money is safe until event is done).
+Reviews & ratings after event (both sides).
+Tech Stack Suggestion (fast & cheap to build in India)Frontend: Flutter (one code for Android + iOS) or React Native
+Backend: Firebase (fast MVP) or Node.js + MongoDB (more scalable)
+AI Part:Planning & suggestions → Grok API / OpenAI GPT-4o / Gemini
+Invitation designs → Grok Imagine / Flux / DALL·E 3 / Midjourney API
+Database: Firestore or Supabase
+Hosting: Vercel / Render (cheap) + AWS Mumbai region
+Maps & location: Google Maps API (very useful for local vendors in Andhra & Telangana)"

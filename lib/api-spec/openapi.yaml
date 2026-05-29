@@ -519,6 +519,8 @@ components:
       properties:
         id:
           type: integer
+        userId:
+          type: ["string", "null"]
         title:
           type: string
         type:
@@ -529,6 +531,10 @@ components:
           type: ["string", "null"]
         guestCount:
           type: ["integer", "null"]
+        minBudget:
+          type: ["number", "null"]
+        maxBudget:
+          type: ["number", "null"]
         totalBudget:
           type: ["number", "null"]
         status:
@@ -536,6 +542,8 @@ components:
         description:
           type: ["string", "null"]
         theme:
+          type: ["string", "null"]
+        requiredServices:
           type: ["string", "null"]
         createdAt:
           type: string
@@ -550,6 +558,8 @@ components:
     EventInput:
       type: object
       properties:
+        userId:
+          type: string
         title:
           type: string
         type:
@@ -560,11 +570,19 @@ components:
           type: string
         guestCount:
           type: integer
+        minBudget:
+          type: number
+        maxBudget:
+          type: number
         totalBudget:
           type: number
+        status:
+          type: string
         description:
           type: string
         theme:
+          type: string
+        requiredServices:
           type: string
       required:
         - title
@@ -583,6 +601,10 @@ components:
           type: string
         guestCount:
           type: integer
+        minBudget:
+          type: number
+        maxBudget:
+          type: number
         totalBudget:
           type: number
         status:
@@ -590,6 +612,8 @@ components:
         description:
           type: string
         theme:
+          type: string
+        requiredServices:
           type: string
 
     EventStats:
@@ -623,6 +647,8 @@ components:
       properties:
         id:
           type: integer
+        userId:
+          type: ["string", "null"]
         name:
           type: string
         category:
@@ -651,6 +677,8 @@ components:
     VendorInput:
       type: object
       properties:
+        userId:
+          type: string
         name:
           type: string
         category:
@@ -715,6 +743,8 @@ components:
           type: integer
         vendorId:
           type: integer
+        organizerId:
+          type: ["string", "null"]
         vendorName:
           type: ["string", "null"]
         vendorCategory:
@@ -739,6 +769,8 @@ components:
     BidInput:
       type: object
       properties:
+        organizerId:
+          type: string
         vendorId:
           type: integer
         amount:

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useParams, Link } from "wouter";
+import { AppLayout } from "@/components/layout/AppLayout";
 import { useGetBudget, useUpsertBudget, useGetEvent, getGetBudgetQueryKey } from "@workspace/api-client-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -30,7 +31,7 @@ export default function Budget() {
   const queryClient = useQueryClient();
 
   const { data: event, isLoading: isLoadingEvent } = useGetEvent(eventId, {
-    query: { enabled: !!eventId }
+    query: { enabled: !!eventId, queryKey: getGetEventQueryKey(eventId) }
   });
 
   const { data: budget, isLoading: isLoadingBudget } = useGetBudget(eventId, {
@@ -145,6 +146,7 @@ export default function Budget() {
   ];
 
   return (
+    <AppLayout>
     <div className="p-8 max-w-6xl mx-auto w-full space-y-8 animate-in fade-in duration-500">
       <div className="flex items-center justify-between mb-4">
         <Link href={`/events/${eventId}`} className="inline-flex items-center text-sm font-medium text-muted-foreground hover:text-foreground">
@@ -292,5 +294,6 @@ export default function Budget() {
         </div>
       </div>
     </div>
+    </AppLayout>
   );
 }

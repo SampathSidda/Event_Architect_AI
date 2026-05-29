@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { useListEvents, useCreateEvent, getListEventsQueryKey } from "@workspace/api-client-react";
 import { Link } from "wouter";
+import { AppLayout } from "@/components/layout/AppLayout";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
-import { Plus, Calendar as CalendarIcon, MapPin, Users, Search } from "lucide-react";
+import { Textarea } from "@/components/ui/textarea";
+import { Plus, Calendar as CalendarIcon, MapPin, Users, Search, CircleDollarSign, Tag } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -22,7 +24,11 @@ const eventSchema = z.object({
   date: z.string().optional(),
   location: z.string().optional(),
   guestCount: z.coerce.number().optional(),
+  minBudget: z.coerce.number().optional(),
+  maxBudget: z.coerce.number().optional(),
   totalBudget: z.coerce.number().optional(),
+  requiredServices: z.string().optional(),
+  description: z.string().optional(),
 });
 
 export default function Events() {
@@ -39,12 +45,22 @@ export default function Events() {
       title: "",
       type: "Wedding",
       location: "",
+      minBudget: 0,
+      maxBudget: 0,
+      totalBudget: 0,
+      requiredServices: "",
+      description: "",
     },
   });
 
   const onSubmit = (data: z.infer<typeof eventSchema>) => {
+    const payload = {
+      ...data,
+      date: data.date ? new Date(data.date).toISOString() : undefined,
+      status: "open_for_bids",
+    };
     createEvent.mutate(
-      { data: { ...data, date: data.date ? new Date(data.date).toISOString() : undefined } },
+      { data: payload },
       {
         onSuccess: () => {
           queryClient.invalidateQueries({ queryKey: getListEventsQueryKey() });
@@ -66,6 +82,7 @@ export default function Events() {
   );
 
   return (
+    <AppLayout>
     <div className="p-8 max-w-7xl mx-auto w-full space-y-8 animate-in fade-in duration-500">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
         <div>
@@ -169,7 +186,6 @@ export default function Events() {
                       </FormItem>
                     )}
                   />
-                  
                   <FormField
                     control={form.control}
                     name="totalBudget"
@@ -184,7 +200,60 @@ export default function Events() {
                     )}
                   />
                 </div>
-                
+                <div className="grid grid-cols-2 gap-4">
+                  <FormField
+                    control={form.control}
+                    name="minBudget"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Min Bid ($)</FormLabel>
+                        <FormControl>
+                          <Input type="number" placeholder="10000" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="maxBudget"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Max Bid ($)</FormLabel>
+                        <FormControl>
+                          <Input type="number" placeholder="100000" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+                <FormField
+                  control={form.control}
+                  name="requiredServices"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Required Services</FormLabel>
+                      <FormControl>
+                        <Input placeholder="e.g., Catering, Photography, Venue" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="description"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Description</FormLabel>
+                      <FormControl>
+                        <Textarea placeholder="Describe your event needs..." className="resize-none h-16" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
                 <div className="flex justify-end pt-4">
                   <Button type="submit" disabled={createEvent.isPending}>
                     {createEvent.isPending ? "Creating..." : "Create Event"}
@@ -266,5 +335,6 @@ export default function Events() {
         </div>
       )}
     </div>
+    </AppLayout>
   );
 }

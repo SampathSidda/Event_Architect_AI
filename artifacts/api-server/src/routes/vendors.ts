@@ -2,6 +2,7 @@ import { Router } from "express";
 import { db } from "@workspace/db";
 import { vendorsTable } from "@workspace/db";
 import { eq, sql } from "drizzle-orm";
+import { getAuth } from "@clerk/express";
 import {
   CreateVendorBody,
   UpdateVendorBody,
@@ -27,8 +28,10 @@ router.post("/vendors", async (req, res) => {
     res.status(400).json({ error: parsed.error.message });
     return;
   }
+  const auth = getAuth(req);
+  const userId = auth?.userId;
   try {
-    const [vendor] = await db.insert(vendorsTable).values(parsed.data).returning();
+    const [vendor] = await db.insert(vendorsTable).values({ ...parsed.data, userId }).returning();
     res.status(201).json(vendor);
   } catch (err) {
     req.log.error({ err }, "Failed to create vendor");

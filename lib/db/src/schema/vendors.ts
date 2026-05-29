@@ -4,6 +4,7 @@ import { z } from "zod/v4";
 
 export const vendorsTable = pgTable("vendors", {
   id: serial("id").primaryKey(),
+  userId: text("user_id"),
   name: text("name").notNull(),
   category: text("category").notNull(),
   description: text("description"),

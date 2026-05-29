@@ -2,6 +2,7 @@ import { Router } from "express";
 import { db } from "@workspace/db";
 import { bidsTable, vendorsTable } from "@workspace/db";
 import { eq, sql } from "drizzle-orm";
+import { getAuth } from "@clerk/express";
 import {
   CreateBidBody,
   CreateBidParams,
@@ -53,10 +54,12 @@ router.post("/events/:eventId/bids", async (req, res) => {
     res.status(400).json({ error: bodyParsed.error.message });
     return;
   }
+  const auth = getAuth(req);
+  const userId = auth?.userId;
   try {
     const [bid] = await db
       .insert(bidsTable)
-      .values({ ...bodyParsed.data, eventId: paramsParsed.data.eventId })
+      .values({ ...bodyParsed.data, eventId: paramsParsed.data.eventId, organizerId: userId })
       .returning();
 
     const [vendor] = await db.select().from(vendorsTable).where(eq(vendorsTable.id, bid.vendorId));
